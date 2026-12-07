@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "X助手精简版",
+  "version": "0.1.39",
+  "description": "首页互关帖关注与评论、回复自己帖子下的留言、取消单向关注、回关关注者。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://api.siliconflow.cn/*",
+    "https://api.deepseek.com/*",
+    "https://open.bigmodel.cn/*"
+  ],
+  "action": {
+    "default_title": "X助手精简版"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "follow-rate-limit.js",
+        "reply-recovery.js",
+        "comment-pacing.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "dashboard.html"
+  }
+}

@@ -1,0 +1,50 @@
+
+main { max-width:620px; margin:0 auto; padding:22px 16px 28px; }
+.page-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.eyebrow { margin:0 0 5px; color:var(--muted); font-size:10px; font-weight:750; letter-spacing:.16em; }
+h1 { margin:0; font-size:23px; letter-spacing:-.04em; line-height:1.3; }
+.subtitle { margin:7px 0 0; font-size:11px; color:var(--muted); }
+.subtitle a { color:inherit; }
+.web-badge { flex-shrink:0; border:1px solid var(--line); padding:4px 8px; border-radius:7px; color:var(--muted); font-size:10px; }
+.status-panel { padding:14px; margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface); border-left:3px solid var(--accent); }
+#pageStatus { margin:0 0 6px; font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
+#taskStatus { margin:0; font-size:14px; font-weight:700; }
+#actionStatus { margin:10px 0 0; padding:10px; border-radius:8px; color:var(--warning); background:var(--warning-bg); font-size:12px; max-height:180px; overflow:auto; overflow-wrap:anywhere; }
+.status-panel .note { margin:8px 0 0; }
+.section-label { margin:18px 2px 9px; font-size:11px; font-weight:650; color:var(--muted); letter-spacing:.08em; }
+.task-category { padding:16px; margin-bottom:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.category-heading { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.category-heading > div { flex:1; min-width:160px; }
+.category-heading h2 { margin:0; font-size:15px; letter-spacing:-.02em; }
+.category-heading p { margin:4px 0 0; font-size:11px; color:var(--muted); }
+.task-state { padding:3px 7px; border-radius:6px; font-size:10px; color:var(--muted); background:var(--soft); white-space:nowrap; }
+.task-state.running { color:var(--success); background:var(--success-bg); }
+.task-category:has(.task-state.running) { border-color:var(--success); }
+.task-options { padding:0; margin:0; border:0; min-width:0; }
+.task-options legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.task-options label { display:flex; align-items:center; gap:10px; padding:11px; margin:0 0 8px; border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+.task-options label:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
+.task-options input { margin:0; }
+.option-copy { display:grid; gap:2px; }
+.option-copy strong { font-size:13px; font-weight:600; }
+.option-copy span { font-size:11px; color:var(--muted); }
+.task-options small { display:block; margin:10px 0 14px; font-size:11px; }
+.category-actions { display:grid; grid-template-columns:minmax(0,1fr) 70px; gap:8px; }
+.relationship-limits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 14px; }
+.relationship-limits label { display:grid; gap:6px; color:var(--muted); font-size:11px; }
+.relationship-limits input { font-size:15px; font-variant-numeric:tabular-nums; }
+.settings-panel { padding:16px; margin-top:20px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.idle-refresh-setting { display:block; margin-bottom:7px; font-size:12px; font-weight:600; }
+#openOptions { width:100%; margin-top:12px; text-align:left; }
+#settingsFrame { display:block; width:100%; height:720px; border:1px solid var(--line); border-radius:10px; margin-top:12px; background:var(--surface); }
+.settings-panel .note { margin:12px 0 0; font-size:11px; }
+@media(max-width:340px) { main { padding:16px 10px; } .task-category,.settings-panel { padding:12px; } .web-badge { display:none; } }
+
+.settings-panel h2 { margin:0 0 8px; font-size:15px; }
+.access-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; }
+
+.draft-tip { margin: 14px 0 22px; padding: 13px 14px; border-radius: 10px; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.draft-tip strong { font-size: 12px; }
+.draft-tip p { margin: 5px 0 0; font-size: 11px; color: var(--muted); }
+.access-actions a { font-size: 12px; }
+.section-label { margin-top: 24px; }

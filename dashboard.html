@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X助手 · 互动控制台</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">X ASSISTANT</p>
+          <h1>X助手</h1>
+          <p class="subtitle">互动与关注管理</p>
+        </div>
+        <span class="web-badge">精简版</span>
+      </header>
+      <section hidden class="target-panel" aria-label="操作标签页">
+        <div class="target-heading">
+          <label for="targetTab">操作标签页</label>
+          <button id="refreshTabs" class="quiet-button" type="button">刷新列表</button>
+        </div>
+        <select id="targetTab" aria-describedby="pageStatus"></select>
+      </section>
+      <section class="status-panel" aria-label="任务状态">
+      <p id="pageStatus" role="status">正在检查当前页面…</p>
+      <p id="taskStatus" role="status">正在读取任务状态…</p>
+      <p id="providerStatus" role="status">正在读取平台设置…</p>
+      <p id="actionStatus" role="status" hidden></p>
+      <p class="note">选择下方任务，点击开始。任务状态将在这里更新。</p>
+      </section>
+      <p class="section-label">首页互动</p>
+      <section class="task-category" aria-labelledby="engagementHeading">
+        <div class="category-heading">
+          <div><h2 id="engagementHeading">首页互关</h2><p>识别关键词匹配的互关帖，按你的选择执行</p></div>
+          <span class="task-state" data-state-for="engagement">未运行</span>
+        </div>
+        <fieldset class="task-options">
+          <legend>互动子任务</legend>
+          <label><input id="homeFollowMutualPosts" type="checkbox"><span class="option-copy"><strong>功能一 · 自动关注</strong><span>关注匹配帖子的作者</span></span></label>
+          <label><input id="homeReplyMutualPosts" type="checkbox"><span class="option-copy"><strong>功能二 · 自动评论</strong><span>自动回复匹配的互关帖</span></span></label>
+          <label><input id="homeReplyAllPosts" type="checkbox"><span class="option-copy"><strong>全部回复模式</strong><span>功能二开启时，也回复不带互关词的主页帖子</span></span></label>
+          <label><input id="onlyReplyBlueVerified" type="checkbox"><span class="option-copy"><strong>仅回复蓝V</strong><span>功能二开启时，只回复蓝标账号的帖子；广告和金标不回复</span></span></label>
+          <label><input id="likeOnReply" type="checkbox" checked><span class="option-copy"><strong>回复时顺手点赞</strong><span>功能二回复成功后，给这条帖子点个赞</span></span></label>
+          <label><input id="replyToMyPostComments" type="checkbox"><span class="option-copy"><strong>功能三 · 回复我帖子下的留言</strong><span>在自己主页点开始，自动轮着回所有帖子的留言；或打开一条自己的帖子，只回这一条</span></span></label>
+          <small>两项同时勾选时，先关注再评论。评论间隔每次在最短–最长之间随机取，已评论帖子会跳过；到每日上限自动停止。全部回复模式只影响评论，不影响关注；建议在“正在关注”信息流里用。</small>
+          <small>功能三不拦关键词和蓝V，只拦露骨内容和其他语言；间隔和每日上限与功能二共用。在自己主页开始时，一次最多收集 20 条自己的原帖轮着回，全部回完自动停止。</small>
+          <small>默认规则：广告帖和金标账号的帖子自动跳过，不打标、不回复，不用勾选。</small>
+          <small>默认规则：只回复中文和日文帖子，其他语言的帖子自动跳过，不打标、不回复，不用勾选。</small>
+          <div class="relationship-limits">
+            <label>评论间隔最短（秒）<input id="commentIntervalMinSeconds" type="number" min="5" max="300" step="1"></label>
+            <label>评论间隔最长（秒）<input id="commentIntervalMaxSeconds" type="number" min="5" max="300" step="1"></label>
+            <label>每日评论上限（条，0 不限）<input id="commentDailyLimit" type="number" min="0" max="1000" step="1"></label>
+          </div>
+          <small id="commentDailyCount">今日已评论 0 条</small>
+        </fieldset>
+        <div class="category-actions">
+          <button class="primary" type="button" data-start-task="engagement">开始首页任务</button>
+          <button class="danger" type="button" data-stop-task="engagement">停止</button>
+        </div>
+      </section>
+      <aside class="draft-tip" aria-label="免费回复草稿">
+        <strong>免费使用 · 回复草稿</strong>
+        <p>点击互关帖上的“生成回复草稿”，编辑审核后复制，在 X 中手动发送。无需启动任务。</p>
+      </aside>
+      <p class="section-label">关注管理</p>
+      <section class="task-category" aria-labelledby="unfollowHeading">
+        <div class="category-heading">
+          <div><h2 id="unfollowHeading">取消单向关注</h2><p>从“正在关注”列表中，取消未关注你的账号</p></div>
+          <span class="task-state" data-state-for="unfollowNonMutual">未运行</span>
+        </div>
+        <div class="relationship-limits">
+          <label>本次最多（人）<input id="unfollowAccountLimit" type="number" min="1" max="1000" step="1"></label>
+          <label>每次间隔（秒）<input id="unfollowIntervalSeconds" type="number" min="1" max="3600" step="1"></label>
+        </div>
+        <div class="category-actions">
+          <button class="primary" type="button" data-start-task="unfollowNonMutual">开始取消关注</button>
+          <button class="danger" type="button" data-stop-task="unfollowNonMutual">停止</button>
+        </div>
+      </section>
+      <section class="task-category" aria-labelledby="followBackHeading">
+        <div class="category-heading">
+          <div><h2 id="followBackHeading">回关关注者</h2><p>从“关注者”列表中，关注你尚未回关的账号</p></div>
+          <span class="task-state" data-state-for="followBackFollowers">未运行</span>
+        </div>
+        <div class="relationship-limits">
+          <label>本次最多（人）<input id="followBackAccountLimit" type="number" min="1" max="1000" step="1"></label>
+          <label>每次间隔（秒）<input id="followBackIntervalSeconds" type="number" min="1" max="3600" step="1"></label>
+        </div>
+        <div class="category-actions">
+          <button class="primary" type="button" data-start-task="followBackFollowers">开始回关</button>
+          <button class="danger" type="button" data-stop-task="followBackFollowers">停止</button>
+        </div>
+      </section>
+      <section class="settings-panel" aria-label="运行与回复设置">
+      <label class="idle-refresh-setting" for="idleRefreshMinutes">无新内容时刷新间隔</label>
+      <select id="idleRefreshMinutes">
+        <option value="1">1 分钟</option>
+        <option value="3" selected>3 分钟</option>
+        <option value="5">5 分钟</option>
+        <option value="10">10 分钟</option>
+      </select>
+      <button id="openOptions" type="button" aria-expanded="false" aria-controls="settingsFrame">打开回复与 API 设置</button>
+      <iframe id="settingsFrame" title="回复与 API 设置" hidden></iframe>
+      <p class="note">首页任务会自动下滑寻找新内容。点击“停止”可取消后续操作。</p>
+      </section>
+    </main>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X助手精简版设置</title>
+    <link rel="stylesheet" href="ui.css">
+    <style>
+      body { max-width:680px; margin:0 auto; padding:20px 16px; background:var(--surface); }
+      h1 { margin:0 0 18px; font-size:18px; }
+      label { display:block; margin:15px 0 6px; font-size:12px; font-weight:600; }
+      textarea { resize:vertical; min-height:110px; }
+      #save { width:100%; margin-top:14px; }
+      #status { display:block; margin-top:8px; color:var(--success); font-size:12px; }
+      .note { margin:10px 0; overflow-wrap:anywhere; }
+      .disclaimer { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+      .disclaimer h2 { font-size:13px; color:var(--ink); }
+    </style>
+  </head>
+  <body>
+    <h1>回复与 API 设置</h1>
+    <label for="replyMode">回复方式</label>
+    <select id="replyMode">
+      <option value="ai">AI 回复</option>
+      <option value="fixed">固定回复</option>
+    </select>
+    <div id="fixedReplySettings" hidden>
+      <label for="fixedReplyText">固定回复内容</label>
+      <textarea id="fixedReplyText" rows="4" placeholder="输入你希望发布的回复内容"></textarea>
+    </div>
+    <label for="provider">平台（可切换）</label>
+    <select id="provider">
+      <option value="siliconflow">硅基流动（siliconflow.cn）</option>
+      <option value="deepseek">DeepSeek 官方（platform.deepseek.com）</option>
+      <option value="zhipu">智谱（open.bigmodel.cn）</option>
+    </select>
+    <label for="model">模型（可切换）</label>
+    <select id="model"></select>
+    <div id="zhipuReasoningSettings" hidden>
+      <label for="zhipuReasoningEffort">智谱思考强度（仅 GLM-5.3-Flash）</label>
+      <select id="zhipuReasoningEffort">
+        <option value="low">低（默认，思考最少、最稳）</option>
+        <option value="high">高（思考更深，回复可能更讲究）</option>
+        <option value="max">最高（思考最深，但最容易报“模型没有返回草稿”）</option>
+      </select>
+      <p class="note">GLM-5.3-Flash 是强制思考，关不掉。思考越深，越容易把 token 预算吃光导致“模型没有返回草稿”；思考越浅越稳，但复杂帖子的理解可能稍差。60 字的短回复一般用“低”就够了；觉得回复太浅再往上试。</p>
+    </div>
+    <p class="note" id="priceNote"></p>
+    <label for="apiKey" id="apiKeyLabel">API Key</label>
+    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…">
+    <p class="note" id="keyNote"></p>
+    <button id="save">保存设置</button><span id="status" role="status"></span>
+    <section class="disclaimer" aria-labelledby="disclaimerHeading">
+      <h2 id="disclaimerHeading">免责声明</h2>
+      <p>本插件仅作为效率工具及技术交流使用，不保证任何涨粉、互动、流量或创作者收益效果。</p>
+      <p>使用者应自行遵守 X（Twitter）平台的服务条款、社区规则及相关法律法规，并自行合理设置操作频率、使用范围及 AI 生成内容。</p>
+      <p>因使用本插件产生的账号限流、功能限制、封禁、内容争议、数据丢失或其他直接/间接损失，由使用者自行承担相应风险。</p>
+      <p>AI 自动生成的评论及回复可能存在不准确、不恰当或不符合预期的情况，请使用者自行审核并对最终发布内容负责。</p>
+      <p>本插件不鼓励垃圾评论、恶意刷量、骚扰他人或其他违反平台规则的行为。</p>
+      <p>使用本插件即代表您已阅读、理解并接受以上说明。</p>
+      <p>作者：<a href="https://github.com/keyiou" target="_blank" rel="noreferrer">keyiou</a></p>
+    </section>
+    <script src="options.js"></script>
+  </body>
+</html>
